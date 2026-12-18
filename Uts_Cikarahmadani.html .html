@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portofolio Interaktif | Cika Rahmadani — MI UMMY</title>
+  <style>
+    /* ==========================================================================
+       1. CSS3 CUSTOM PROPERTIES & TEMA DINAMIS
+       ========================================================================== */
+    :root {
+      --warna-utama: #0f766e;
+      --warna-utama-gelap: #115e59;
+      --warna-utama-muda: #f0fdfa;
+      --warna-aksen: #d97706;
+      --warna-latar: #f8fafc;
+      --warna-latar-alt: #eef2f6;
+      --warna-permukaan: #ffffff;
+      --warna-teks: #0f172a;
+      --warna-teks-sekunder: #475569;
+      --warna-border: #cbd5e1;
+      --warna-error: #dc2626;
+      --warna-sukses: #16a34a;
+      --spasi: 1rem;
+      --radius: 0.85rem;
+      --bayangan: 0 8px 24px -10px rgba(15, 23, 42, 0.12);
+      --transisi: 0.25s ease;
+    }
+
+    html[data-theme="dark"] {
+      --warna-utama: #2dd4bf;
+      --warna-utama-gelap: #14b8a6;
+      --warna-utama-muda: rgba(45, 212, 191, 0.12);
+      --warna-aksen: #fbbf24;
+      --warna-latar: #0b1120;
+      --warna-latar-alt: #111827;
+      --warna-permukaan: #1e293b;
+      --warna-teks: #f8fafc;
+      --warna-teks-sekunder: #94a3b8;
+      --warna-border: #334155;
+      --bayangan: 0 10px 28px -10px rgba(0, 0, 0, 0.55);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--warna-latar);
+      color: var(--warna-teks);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background-color var(--transisi), color var(--transisi);
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid var(--warna-aksen);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 calc(var(--spasi) * 1.25);
+    }
+
+    section {
+      padding: calc(var(--spasi) * 4) 0;
+    }
+
+    .section-header {
+      margin-bottom: calc(var(--spasi) * 2.25);
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--warna-utama);
+      background-color: var(--warna-utama-muda);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    /* ==========================================================================
+       2. HEADER & NAVIGASI
+       ========================================================================== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--warna-permukaan);
+      border-bottom: 1px solid var(--warna-border);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 4.5rem;
+      gap: 1rem;
+      position: relative;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--warna-utama), var(--warna-utama-gelap));
+      color: #ffffff;
+      padding: 0.35rem 0.65rem;
+      border-radius: 0.5rem;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .nav-link {
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--warna-teks-sekunder);
+      padding: 0.35rem 0;
+      border-bottom: 2px solid transparent;
+      transition: color var(--transisi), border-color var(--transisi);
+    }
+
+    .nav-link:hover {
+      color: var(--warna-utama);
+      border-bottom-color: var(--warna-utama);
+    }
+
+    .theme-btn,
+    .menu-toggle {
+      background-color: var(--warna-utama-muda);
+      color: var(--warna-utama);
+      border: 1px solid var(--warna-utama);
+      padding: 0.45rem 0.8rem;
+      border-radius: 0.5rem;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all var(--transisi);
+    }
+
+    .theme-btn:hover,
+    .menu-toggle:hover {
+      background-color: var(--warna-utama);
+      color: #ffffff;
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    /* ==========================================================================
+       3. HERO SECTION
+       ========================================================================== */
+    .hero {
+      padding: calc(var(--spasi) * 4.5) 0;
+      background:
+        radial-gradient(circle at 85% 20%, var(--warna-utama-muda), transparent 55%),
+        var(--warna-latar);
+      border-bottom: 1px solid var(--warna-border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: calc(var(--spasi) * 2.5);
+      align-items: center;
+    }
+
+    .hero-campus {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--warna-utama);
+      background-color: var(--warna-permukaan);
+      border: 1px solid var(--warna-border);
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 4.2vw, 3rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title span {
+      color: var(--warna-utama);
+    }
+
+    .hero-desc {
+      font-size: 1.06rem;
+      color: var(--warna-teks-sekunder);
+      max-width: 60ch;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spasi);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.72rem 1.35rem;
+      border-radius: 0.55rem;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform var(--transisi), background-color var(--transisi), color var(--transisi), border-color var(--transisi);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background-color: var(--warna-utama);
+      color: #ffffff;
+    }
+
+    html[data-theme="dark"] .btn-primary {
+      color: #0b1120;
+    }
+
+    .btn-outline {
+      background-color: var(--warna-permukaan);
+      color: var(--warna-utama);
+      border-color: var(--warna-utama);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--warna-utama-muda);
+    }
+
+    .hero-card {
+      background-color: var(--warna-permukaan);
+      border: 1px solid var(--warna-border);
+      border-radius: var(--radius);
+      padding: calc(var(--spasi) * 1.6);
+      box-shadow: var(--bayangan);
+      text-align: center;
+    }
+
+    .hero-avatar {
+      width: 175px;
+      height: 175px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--warna-utama);
+      background-color: var(--warna-utama-muda);
+    }
+
+    .hero-card h2 {
+      font-size: 1.25rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .hero-card p {
+      font-size: 0.9rem;
+      color: var(--warna-teks-sekunder);
+    }
+
+    /* ==========================================================================
+       4. TENTANG & KEAHLIAN
+       ========================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: calc(var(--spasi) * 2.25);
+      align-items: start;
+    }
+
+    .about-card,
+    .skills-card {
+      background-color: var(--warna-permukaan);
+      border: 1px solid var(--warna-border);
+      border-radius: var(--radius);
+      padding: calc(var(--spasi) * 1.75);
+      box-shadow: var(--bayangan);
+    }
+
+    .about-card h3,
+    .skills-card h3 {
+      font-size: 1.28rem;
+      margin-bottom: 1rem;
+      color: var(--warna-utama);
+    }
+
+    .about-card p + p {
+      margin-top: 0.9rem;
+      color: var(--warna-teks-sekunder);
+    }
+
+    .edu-box {
+      margin-top: 1.4rem;
+      padding: 1rem;
+      background-color: var(--warna-latar);
+      border-left: 4px solid var(--warna-utama);
+      border-radius: 0.45rem;
+    }
+
+    .edu-box strong {
+      display: block;
+      font-size: 0.98rem;
+    }
+
+    .edu-box span {
+      font-size: 0.88rem;
+      color: var(--warna-teks-sekunder);
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      list-style: none;
+    }
+
+    .skill-item {
+      background-color: var(--warna-utama-muda);
+      color: var(--warna-utama);
+      border: 1px solid var(--warna-border);
+      padding: 0.5rem 0.9rem;
+      border-radius: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       5. GALERI PROYEK INTERAKTIF
+       ========================================================================== */
+    .projects-section {
+      background-color: var(--warna-latar-alt);
+      border-top: 1px solid var(--warna-border);
+      border-bottom: 1px solid var(--warna-border);
+    }
+
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+    }
+
+    .filter-btn {
+      padding: 0.5rem 1.05rem;
+      border-radius: 999px;
+      border: 1px solid var(--warna-border);
+      background-color: var(--warna-permukaan);
+      color: var(--warna-teks-sekunder);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all var(--transisi);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background-color: var(--warna-utama);
+      color: #ffffff;
+      border-color: var(--warna-utama);
+    }
+
+    html[data-theme="dark"] .filter-btn[aria-pressed="true"] {
+      color: #0b1120;
+    }
+
+    .search-input {
+      padding: 0.52rem 1rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--warna-border);
+      background-color: var(--warna-permukaan);
+      color: var(--warna-teks);
+      font-size: 0.9rem;
+      min-width: 230px;
+    }
+
+    .project-count {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--warna-teks-sekunder);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.65rem;
+    }
+
+    .project-card {
+      background-color: var(--warna-permukaan);
+      border: 1px solid var(--warna-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--bayangan);
+      transition: transform var(--transisi), box-shadow var(--transisi);
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .project-thumb {
+      width: 100%;
+      height: 185px;
+      object-fit: cover;
+      border-bottom: 1px solid var(--warna-border);
+      background-color: var(--warna-utama-muda);
+    }
+
+    .project-body {
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .project-category {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--warna-utama);
+      margin-bottom: 0.3rem;
+    }
+
+    .project-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      margin-bottom: 0.65rem;
+    }
+
+    .project-summary {
+      font-size: 0.9rem;
+      color: var(--warna-teks-sekunder);
+      margin-bottom: 1rem;
+    }
+
+    .project-summary p + p {
+      margin-top: 0.4rem;
+    }
+
+    .project-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: auto;
+      margin-bottom: 1.15rem;
+    }
+
+    .stack-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      background-color: var(--warna-latar);
+      border: 1px solid var(--warna-border);
+      padding: 0.22rem 0.58rem;
+      border-radius: 0.35rem;
+    }
+
+    .project-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      padding-top: 0.95rem;
+      border-top: 1px solid var(--warna-border);
+    }
+
+    .btn-sm {
+      padding: 0.48rem 0.85rem;
+      font-size: 0.84rem;
+      border-radius: 0.45rem;
+    }
+
+    .btn-fav[aria-pressed="true"] {
+      background-color: rgba(217, 119, 6, 0.16);
+      border-color: var(--warna-aksen);
+      color: var(--warna-aksen);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 2.25rem 1.5rem;
+      background-color: var(--warna-permukaan);
+      border: 1px dashed var(--warna-border);
+      border-radius: var(--radius);
+      color: var(--warna-teks-sekunder);
+    }
+
+    /* ==========================================================================
+       6. MODAL DIALOG DETAIL PROYEK
+       ========================================================================== */
+    dialog.project-modal {
+      margin: auto;
+      border: 1px solid var(--warna-border);
+      border-radius: var(--radius);
+      background-color: var(--warna-permukaan);
+      color: var(--warna-teks);
+      padding: 1.75rem;
+      max-width: 540px;
+      width: calc(100% - 2rem);
+      box-shadow: var(--bayangan);
+    }
+
+    dialog.project-modal::backdrop {
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(3px);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: 1px solid var(--warna-border);
+      color: var(--warna-teks);
+      border-radius: 0.45rem;
+      padding: 0.35rem 0.65rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-meta p {
+      margin-bottom: 0.65rem;
+      font-size: 0.94rem;
+      color: var(--warna-teks-sekunder);
+    }
+
+    .modal-meta strong {
+      color: var(--warna-teks);
+    }
+
+    .modal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--warna-border);
+    }
+
+    /* ==========================================================================
+       7. KONTAK & FOOTER
+       ========================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: calc(var(--spasi) * 2.25);
+    }
+
+    .contact-info {
+      background: linear-gradient(150deg, var(--warna-utama), var(--warna-utama-gelap));
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: calc(var(--spasi) * 2);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    html[data-theme="dark"] .contact-info {
+      color: #0b1120;
+    }
+
+    .contact-info h3 {
+      font-size: 1.38rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-info p {
+      opacity: 0.92;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact-list li strong {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.8;
+    }
+
+    .contact-list a {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .contact-form-card {
+      background-color: var(--warna-permukaan);
+      border: 1px solid var(--warna-border);
+      border-radius: var(--radius);
+      padding: calc(var(--spasi) * 2);
+      box-shadow: var(--bayangan);
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border: 1.5px solid var(--warna-border);
+      border-radius: 0.5rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--warna-teks);
+      background-color: var(--warna-latar);
+    }
+
+    .form-control[aria-invalid="true"] {
+      border-color: var(--warna-error);
+    }
+
+    .error-msg {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--warna-error);
+      min-height: 1.2rem;
+      margin-top: 0.3rem;
+    }
+
+    .form-feedback {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .form-feedback.success {
+      display: block;
+      background-color: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .form-feedback.error {
+      display: block;
+      background-color: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+
+    footer {
+      background-color: var(--warna-latar-alt);
+      border-top: 1px solid var(--warna-border);
+      color: var(--warna-teks-sekunder);
+      padding: 1.75rem 0;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    /* ==========================================================================
+       8. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+        background-color: var(--warna-permukaan);
+        border-bottom: 1px solid var(--warna-border);
+        padding: 1rem calc(var(--spasi) * 1.25);
+        box-shadow: var(--bayangan);
+      }
+
+      .nav-menu.active {
+        display: flex;
+      }
+
+      .nav-link {
+        display: block;
+        width: 100%;
+        padding: 0.45rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER & NAVIGASI -->
+  <header>
+    <div class="container navbar">
+      <a href="#beranda" class="brand">
+        <span class="brand-badge">MI-UMMY</span>
+        <span>Cika Rahmadani</span>
+      </a>
+
+      <div class="nav-right">
+        <nav aria-label="Navigasi Utama">
+          <ul class="nav-menu" id="navMenu">
+            <li><a href="#beranda" class="nav-link">Beranda</a></li>
+            <li><a href="#tentang" class="nav-link">Tentang</a></li>
+            <li><a href="#proyek" class="nav-link">Proyek</a></li>
+            <li><a href="#kontak" class="nav-link">Kontak</a></li>
+          </ul>
+        </nav>
+
+        <button type="button" class="theme-btn" id="themeToggle" aria-pressed="false">
+          Mode Gelap
+        </button>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navMenu">
+          Menu
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="beranda">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-campus">D3 Manajemen Informatika &bull; UMMY</div>
+        <h1 class="hero-title">Membangun Solusi Sistem Informasi &amp; <span>Aplikasi Web</span></h1>
+        <p class="hero-desc">
+          Mahasiswa D3 Manajemen Informatika Universitas Mahaputra Muhammad Yamin (UMMY) yang berfokus pada pengembangan aplikasi web, perancangan basis data, dan analisis kebutuhan sistem bisnis.
+        </p>
+        <div class="hero-actions">
+          <a href="#proyek" class="btn btn-primary">Jelajahi Proyek</a>
+          <a href="#kontak" class="btn btn-outline">Hubungi Saya</a>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="Profil Singkat Mahasiswa">
+        <img
+          src="WhatsApp Image 2026-12-05 at 12.15.24.jpeg"
+          alt="Foto profil Cika Rahmadani, mahasiswa D3 Manajemen Informatika UMMY"
+          class="hero-avatar"
+        >
+        <h2>Cika Rahmadani</h2>
+        <p>D3 Manajemen Informatika<br>Universitas Mahaputra Muhammad Yamin</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- TENTANG & KEAHLIAN -->
+  <section id="tentang">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Profil Akademik</span>
+        <h2 class="section-title">Tentang Saya &amp; Keahlian</h2>
+      </div>
+
+      <div class="about-grid">
+        <article class="about-card">
+          <h3>Latar Belakang</h3>
+          <p>
+            Saya Cika Rahmadani (akrab disapa Cika), lahir pada 22 Oktober 2006 dan berdomisili di Muaro Paiti, Kapur IX. Saya menempuh pendidikan SD (2013&ndash;2019), SMP (2019&ndash;2022), dan SMAN 2 Kapur IX (2022&ndash;2025) sebelum melanjutkan studi di Universitas Mahaputra Muhammad Yamin (UMMY) Solok pada Program Studi D3 Manajemen Informatika.
+          </p>
+          <p>
+            Aktif di organisasi HMJ-MI, memiliki pengalaman atletik lari sprint semasa SMA, serta menyukai menari, badminton, dan bernyanyi. Dalam studi, saya fokus menerjemahkan proses bisnis menjadi aplikasi web yang terstruktur dan mudah digunakan.
+          </p>
+          <div class="edu-box">
+            <strong>D3 Manajemen Informatika</strong>
+            <span>Universitas Mahaputra Muhammad Yamin (UMMY) &bull; Solok, Sumatera Barat</span>
+          </div>
+        </article>
+
+        <article class="skills-card">
+          <h3>Keahlian Teknis</h3>
+          <ul class="skills-list">
+            <li class="skill-item">HTML5 &amp; CSS3 Responsif</li>
+            <li class="skill-item">JavaScript (ES6+)</li>
+            <li class="skill-item">PHP &amp; MySQL</li>
+            <li class="skill-item">Perancangan Basis Data (ERD)</li>
+            <li class="skill-item">Analisis Sistem Informasi</li>
+            <li class="skill-item">Git &amp; GitHub</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERI PROYEK -->
+  <section class="projects-section" id="proyek">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Karya &amp; Praktikum</span>
+        <h2 class="section-title">Galeri Proyek Interaktif</h2>
+      </div>
+
+      <div class="filter-toolbar">
+        <div class="filter-group" role="group" aria-label="Filter kategori proyek">
+          <button type="button" class="filter-btn" data-kategori="Semua" aria-pressed="true">Semua</button>
+          <button type="button" class="filter-btn" data-kategori="JavaScript" aria-pressed="false">JavaScript</button>
+          <button type="button" class="filter-btn" data-kategori="HTML/CSS" aria-pressed="false">HTML/CSS</button>
+          <button type="button" class="filter-btn" data-kategori="IoT" aria-pressed="false">IoT</button>
+          <button type="button" class="filter-btn" id="btnHanyaFavorit" aria-pressed="false">★ Favorit</button>
+          <input
+            type="search"
+            id="kataKunci"
+            class="search-input"
+            placeholder="Cari judul atau stack (JS, CSS, SQL)..."
+            aria-label="Cari proyek berdasarkan judul atau stack teknologi"
+          >
+        </div>
+        <div class="project-count" id="projectCount" aria-live="polite"></div>
+      </div>
+
+      <!-- Wadah tunggal untuk Event Delegation (#galeriProyek) -->
+      <div class="projects-grid" id="galeriProyek"></div>
+    </div>
+  </section>
+
+  <!-- MODAL DETAIL PROYEK -->
+  <dialog class="project-modal" id="modalDetail" aria-labelledby="judulModal">
+    <div class="modal-header">
+      <h3 id="judulModal">Detail Proyek</h3>
+      <button type="button" class="modal-close" id="tutupModal" aria-label="Tutup modal detail">✕</button>
+    </div>
+    <div class="modal-meta" id="kontenModal"></div>
+    <div class="modal-footer" id="aksiModal"></div>
+  </dialog>
+
+  <!-- KONTAK -->
+  <section id="kontak">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Komunikasi</span>
+        <h2 class="section-title">Hubungi Saya</h2>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div>
+            <h3>Terbuka untuk Kolaborasi &amp; Magang</h3>
+            <p>
+              Silakan kirim pesan untuk diskusi proyek praktikum/tugas akhir, magang/KP, atau kerja sama pengembangan sistem informasi.
+            </p>
+          </div>
+          <ul class="contact-list">
+            <li>
+              <strong>Program Studi</strong>
+              <span>D3 Manajemen Informatika &ndash; UMMY</span>
+            </li>
+            <li>
+              <strong>Email</strong>
+              <a href="mailto:cikarhmdni775@gmail.com">cikarhmdni775@gmail.com</a>
+            </li>
+            <li>
+              <strong>Lokasi</strong>
+              <span>Kapur IX, Sumatera Barat, Indonesia</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="contact-form-card">
+          <form id="formKontak" novalidate>
+            <div class="form-group">
+              <label for="nama">Nama Lengkap</label>
+              <input
+                type="text"
+                id="nama"
+                name="nama"
+                class="form-control"
+                placeholder="Masukkan nama Anda"
+                aria-describedby="errorNama"
+              >
+              <span class="error-msg" id="errorNama"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Alamat Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="form-control"
+                placeholder="nama@contoh.com"
+                aria-describedby="errorEmail"
+              >
+              <span class="error-msg" id="errorEmail"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="pesan">Pesan</label>
+              <textarea
+                id="pesan"
+                name="pesan"
+                rows="4"
+                class="form-control"
+                placeholder="Tuliskan pesan atau keperluan Anda..."
+                aria-describedby="errorPesan"
+              ></textarea>
+              <span class="error-msg" id="errorPesan"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Kirim Pesan</button>
+            <div class="form-feedback" id="statusForm" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="tahunSekarang">2026</span> Portofolio Mahasiswa D3 Manajemen Informatika &mdash; UMMY.</p>
+    </div>
+  </footer>
+
+  <script>
+    // ========================================================================
+    // 0. NAVIGASI, TEMA GELAP/TERANG & TAHUN OTOMATIS
+    // ========================================================================
+    const menuToggle = document.getElementById("menuToggle");
+    const navMenu = document.getElementById("navMenu");
+    const themeToggle = document.getElementById("themeToggle");
+
+    menuToggle.addEventListener("click", () => {
+      const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isExpanded));
+      navMenu.classList.toggle("active");
+    });
+
+    navMenu.querySelectorAll(".nav-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        navMenu.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    themeToggle.addEventListener("click", () => {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      const nextTheme = isDark ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", nextTheme);
+      themeToggle.setAttribute("aria-pressed", String(!isDark));
+      themeToggle.textContent = isDark ? "Mode Gelap" : "Mode Terang";
+    });
+
+    document.getElementById("tahunSekarang").textContent = String(new Date().getFullYear());
+
+    // ========================================================================
+    // 1. STATE, PENYARING DATA MURNI (JUDUL + STACK + FAVORIT), DAN RENDER DOM
+    // ========================================================================
+    const proyekList = [
+      {
+        id: 1,
+        judul: "Sistem Kasir Toko",
+        kategori: "JavaScript",
+        stack: ["HTML", "CSS", "JS"],
+        masalah: "Pencatatan stok manual lambat",
+        solusi: "Kalkulasi stok & struk otomatis di browser",
+        peran: "Merancang logika keranjang, perhitungan stok, dan antarmuka kasir.",
+        gambar: "https://placehold.co/600x380/f0fdfa/0f766e?text=Sistem+Kasir+Toko",
+        alt: "Ilustrasi antarmuka aplikasi Sistem Kasir Toko",
+        repo: "https://github.com/cikarhmdni775-lgtm/aritmatika.html.git",
+        favorit: false,
+      },
+      {
+        id: 2,
+        judul: "Landing Page Profil UKM",
+        kategori: "HTML/CSS",
+        stack: ["HTML", "CSS"],
+        masalah: "Tampilan pecah di ponsel",
+        solusi: "Grid responsif & tipografi adaptif",
+        peran: "Menyusun tata letak responsif, hierarki tipografi, dan navigasi mobile.",
+        gambar: "https://placehold.co/600x380/f0fdfa/0f766e?text=Landing+Page+UKM",
+        alt: "Tampilan Landing Page Profil UKM yang responsif",
+        repo: "https://github.com/cikarhmdni775-lgtm/aritmatika.html.git",
+        favorit: true,
+      },
+      {
+        id: 3,
+        judul: "Sistem Inventaris & Basis Data",
+        kategori: "JavaScript",
+        stack: ["HTML", "CSS", "JS", "MySQL"],
+        masalah: "Data barang keluar-masuk tidak terstruktur",
+        solusi: "Relasi tabel terstruktur & pencarian instan",
+        peran: "Merancang skema data, validasi input, dan tampilan daftar inventaris.",
+        gambar: "https://placehold.co/600x380/f0fdfa/0f766e?text=Inventaris+%26+SQL",
+        alt: "Ilustrasi Sistem Inventaris dan Basis Data",
+        repo: "https://github.com/cikarhmdni775-lgtm/aritmatika.html.git",
+        favorit: false,
+      },
+      {
+        id: 4,
+        judul: "Monitoring Suhu & Relay Ruangan",
+        kategori: "IoT",
+        stack: ["ESP32", "Sensor Suhu", "Relay", "JS"],
+        masalah: "Kontrol suhu ruangan masih manual",
+        solusi: "Pemantauan data sensor & kendali relay terpantau",
+        peran: "Menyusun alur pemantauan status perangkat dan panel kontrol.",
+        gambar: "https://placehold.co/600x380/f0fdfa/0f766e?text=Monitoring+IoT",
+        alt: "Ilustrasi sistem monitoring suhu dan relay ruangan",
+        repo: "https://github.com/cikarhmdni775-lgtm/aritmatika.html.git",
+        favorit: false,
+      },
+    ];
+
+    const state = {
+      kategoriAktif: "Semua",
+      kataKunci: "",
+      hanyaFavorit: false,
+      proyekAktifModalId: null,
+    };
+
+    /**
+     * Pure Function: Menyaring data berdasarkan parameter eksplisit tanpa
+     * mengubah array asli maupun menyentuh DOM.
+     */
+    function dapatkanProyekTersaring(data, { kategoriAktif, kataKunci, hanyaFavorit }) {
+      const kueri = kataKunci.trim().toLowerCase();
+
+      return data.filter((item) => {
+        const cocokKategori = kategoriAktif === "Semua" || item.kategori === kategoriAktif;
+        const cocokFavorit = !hanyaFavorit || item.favorit;
+        const cocokJudul = item.judul.toLowerCase().includes(kueri);
+        const cocokStack = item.stack.some((tek) => tek.toLowerCase().includes(kueri));
+
+        return cocokKategori && cocokFavorit && (cocokJudul || cocokStack);
+      });
+    }
+
+    const galeriEl = document.querySelector("#galeriProyek");
+    const projectCount = document.querySelector("#projectCount");
+
+    function renderGaleri() {
+      const hasil = dapatkanProyekTersaring(proyekList, state);
+      projectCount.textContent = `Menampilkan ${hasil.length} dari ${proyekList.length} proyek`;
+
+      if (hasil.length === 0) {
+        galeriEl.innerHTML = `
+          <div class="empty-state">
+            <p class="status-kosong">Tidak ada proyek yang sesuai filter.</p>
+          </div>
+        `;
+        return;
+      }
+
+      galeriEl.innerHTML = hasil
+        .map(
+          (p) => `
+          <article class="project-card">
+            <img src="${p.gambar}" alt="${p.alt}" class="project-thumb">
+            <div class="project-body">
+              <span class="project-category">${p.kategori}</span>
+              <h3 class="project-title">${p.judul}</h3>
+              <div class="project-summary">
+                <p><strong>Masalah:</strong> ${p.masalah}</p>
+                <p><strong>Solusi:</strong> ${p.solusi}</p>
+              </div>
+              <div class="project-stack">
+                ${p.stack.map((tek) => `<span class="stack-tag">${tek}</span>`).join("")}
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn btn-primary btn-sm" data-aksi="detail" data-id="${p.id}">
+                  <span>Detail Proyek</span>
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-outline btn-sm btn-fav"
+                  data-aksi="favorit"
+                  data-id="${p.id}"
+                  aria-pressed="${p.favorit}"
+                >
+                  <span>${p.favorit ? "★ Favorit" : "☆ Tandai"}</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    // Listener kategori -> perbarui state lalu render ulang
+    document.querySelectorAll(".filter-btn[data-kategori]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.kategoriAktif = btn.dataset.kategori;
+        document.querySelectorAll(".filter-btn[data-kategori]").forEach((b) => {
+          b.setAttribute("aria-pressed", String(b === btn));
+        });
+        renderGaleri();
+      });
+    });
+
+    const btnHanyaFavorit = document.querySelector("#btnHanyaFavorit");
+    btnHanyaFavorit.addEventListener("click", () => {
+      state.hanyaFavorit = !state.hanyaFavorit;
+      btnHanyaFavorit.setAttribute("aria-pressed", String(state.hanyaFavorit));
+      renderGaleri();
+    });
+
+    document.querySelector("#kataKunci").addEventListener("input", (e) => {
+      state.kataKunci = e.target.value;
+      renderGaleri();
+    });
+
+    // ========================================================================
+    // 2. EVENT DELEGATION PADA #galeriProyek DENGAN .closest() + MODAL DIALOG
+    // ========================================================================
+    const modalDetail = document.querySelector("#modalDetail");
+    const judulModal = document.querySelector("#judulModal");
+    const kontenModal = document.querySelector("#kontenModal");
+    const aksiModal = document.querySelector("#aksiModal");
+    const tutupModal = document.querySelector("#tutupModal");
+
+    function renderIsiModal(proyek) {
+      judulModal.textContent = proyek.judul;
+      kontenModal.innerHTML = `
+        <p><strong>Kategori:</strong> ${proyek.kategori}</p>
+        <p><strong>Peran:</strong> ${proyek.peran}</p>
+        <p><strong>Masalah:</strong> ${proyek.masalah}</p>
+        <p><strong>Solusi:</strong> ${proyek.solusi}</p>
+        <p><strong>Stack Teknologi:</strong> ${proyek.stack.join(", ")}</p>
+      `;
+      aksiModal.innerHTML = `
+        <button type="button" class="btn btn-outline btn-sm btn-fav" data-aksi="favorit" data-id="${proyek.id}" aria-pressed="${proyek.favorit}">
+          <span>${proyek.favorit ? "★ Tersimpan di Favorit" : "☆ Simpan ke Favorit"}</span>
+        </button>
+        <a href="${proyek.repo}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Buka Repositori</a>
+      `;
+    }
+
+    function bukaModalProyek(proyek) {
+      state.proyekAktifModalId = proyek.id;
+      renderIsiModal(proyek);
+
+      if (typeof modalDetail.showModal === "function") {
+        modalDetail.showModal();
+      } else {
+        modalDetail.setAttribute("open", "");
+      }
+    }
+
+    function tutupModalProyek() {
+      state.proyekAktifModalId = null;
+      if (typeof modalDetail.close === "function") {
+        modalDetail.close();
+      } else {
+        modalDetail.removeAttribute("open");
+      }
+    }
+
+    function tanganiAksiProyek(tombol) {
+      const idDipilih = Number(tombol.dataset.id);
+      const proyekDipilih = proyekList.find((item) => item.id === idDipilih);
+      if (!proyekDipilih) return;
+
+      const aksi = tombol.dataset.aksi;
+      if (aksi === "detail") {
+        bukaModalProyek(proyekDipilih);
+      } else if (aksi === "favorit") {
+        proyekDipilih.favorit = !proyekDipilih.favorit;
+        renderGaleri();
+        if (state.proyekAktifModalId === proyekDipilih.id) {
+          renderIsiModal(proyekDipilih);
+        }
+      }
+    }
+
+    // Satu listener pada #galeriProyek menangani klik pada elemen anak di dalam tombol
+    galeriEl.addEventListener("click", (e) => {
+      const tombolAksi = e.target.closest("button[data-aksi][data-id]");
+      if (!tombolAksi || !galeriEl.contains(tombolAksi)) return;
+      tanganiAksiProyek(tombolAksi);
+    });
+
+    // Delegasi aksi favorit di dalam modal
+    aksiModal.addEventListener("click", (e) => {
+      const tombolFavModal = e.target.closest("button[data-aksi='favorit'][data-id]");
+      if (!tombolFavModal) return;
+      tanganiAksiProyek(tombolFavModal);
+    });
+
+    tutupModal.addEventListener("click", tutupModalProyek);
+
+    // Tutup modal ketika klik tepat pada backdrop <dialog>
+    modalDetail.addEventListener("click", (e) => {
+      if (e.target === modalDetail) {
+        tutupModalProyek();
+      }
+    });
+
+    // ========================================================================
+    // 3. VALIDASI FORM KONTAK JAVASCRIPT DENGAN UMPAN BALIK DOM & ARIA-LIVE
+    // ========================================================================
+    const formKontak = document.querySelector("#formKontak");
+    const inputNama = document.querySelector("#nama");
+    const inputEmail = document.querySelector("#email");
+    const inputPesan = document.querySelector("#pesan");
+    const areaStatus = document.querySelector("#statusForm");
+
+    function tampilkanErrorKolom(inputEl, selectorError, pesan) {
+      const errorEl = document.querySelector(selectorError);
+      if (errorEl) errorEl.textContent = pesan;
+      inputEl.setAttribute("aria-invalid", pesan ? "true" : "false");
+    }
+
+    function validasiFormKontak() {
+      let valid = true;
+      const nama = inputNama.value.trim();
+      const email = inputEmail.value.trim();
+      const pesan = inputPesan.value.trim();
+      const formatEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (nama.length < 2) {
+        tampilkanErrorKolom(inputNama, "#errorNama", "Nama wajib diisi minimal 2 karakter (tidak boleh spasi saja).");
+        valid = false;
+      } else {
+        tampilkanErrorKolom(inputNama, "#errorNama", "");
+      }
+
+      if (!formatEmail.test(email)) {
+        tampilkanErrorKolom(inputEmail, "#errorEmail", "Masukkan alamat email yang valid (contoh: nama@domain.com).");
+        valid = false;
+      } else {
+        tampilkanErrorKolom(inputEmail, "#errorEmail", "");
+      }
+
+      if (pesan.length < 10) {
+        tampilkanErrorKolom(inputPesan, "#errorPesan", "Pesan wajib diisi minimal 10 karakter.");
+        valid = false;
+      } else {
+        tampilkanErrorKolom(inputPesan, "#errorPesan", "");
+      }
+
+      return valid;
+    }
+
+    formKontak.addEventListener("submit", (e) => {
+      e.preventDefault();
+      areaStatus.className = "form-feedback";
+
+      if (!validasiFormKontak()) {
+        areaStatus.classList.add("error");
+        areaStatus.textContent = "Pengiriman gagal. Periksa kembali kolom yang belum valid.";
+        const kolomBermasalah = formKontak.querySelector('[aria-invalid="true"]');
+        if (kolomBermasalah) kolomBermasalah.focus();
+        return;
+      }
+
+      areaStatus.classList.add("success");
+      areaStatus.textContent = `Terima kasih, ${inputNama.value.trim()}. Pesan Anda telah berhasil dikirim.`;
+      formKontak.reset();
+    });
+
+    [inputNama, inputEmail, inputPesan].forEach((kolom) => {
+      kolom.addEventListener("input", () => {
+        if (kolom.getAttribute("aria-invalid") === "true") {
+          validasiFormKontak();
+        }
+      });
+    });
+
+    // Render awal galeri saat halaman dimuat
+    renderGaleri();
+  </script>
+</body>
+</html>
